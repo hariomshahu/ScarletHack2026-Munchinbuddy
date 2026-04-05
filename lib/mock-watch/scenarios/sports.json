@@ -1,0 +1,8 @@
+{
+  "label": "Sports week",
+  "activeEnergyKcal": { "min": 380, "max": 620 },
+  "steps": { "min": 10000, "max": 14500 },
+  "exerciseMinutes": { "min": 45, "max": 90 },
+  "restingEnergyKcal": { "min": 1080, "max": 1180 },
+  "standHours": { "min": 10, "max": 12 }
+}

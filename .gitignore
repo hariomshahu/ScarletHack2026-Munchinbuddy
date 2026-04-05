@@ -30,6 +30,7 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+!.env.example
 # env files (can opt-in for committing if needed)
 .env*
 
@@ -39,3 +40,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/app/generated/prisma
+/dev.db
+prisma/dev.db
+prisma/dev.db-journal
+*.db
+*.db-journal
+/uploads/
+*.pdf

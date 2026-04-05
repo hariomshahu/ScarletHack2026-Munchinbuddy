@@ -1,0 +1,8 @@
+{
+  "label": "Mostly indoors",
+  "activeEnergyKcal": { "min": 120, "max": 220 },
+  "steps": { "min": 2500, "max": 4500 },
+  "exerciseMinutes": { "min": 5, "max": 15 },
+  "restingEnergyKcal": { "min": 1050, "max": 1150 },
+  "standHours": { "min": 6, "max": 9 }
+}

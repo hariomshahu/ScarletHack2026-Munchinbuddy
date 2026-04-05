@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Child {
+  id           String        @id @default(cuid())
+  name         String
+  mode         String        @default("kid") // "kid" | "elderly"
+  demoWeightKg Float         @default(32)
+  avatarState  String        @default("baseline")
+  createdAt    DateTime      @default(now())
+  mealLogs     MealLog[]
+  wearableDays WearableDay[]
+  reports      Report[]
+  bloodReports BloodReport[]
+  gameProgress GameProgress?
+}
+
+model GameProgress {
+  id             String   @id @default(cuid())
+  childId        String   @unique
+  child          Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  xp             Int      @default(0)
+  level          Int      @default(1)
+  currentStreak  Int      @default(0)
+  longestStreak  Int      @default(0)
+  lastStreakDate String?
+  badgesJson     String   @default("[]")
+  updatedAt      DateTime @updatedAt
+}
+
+model BloodReport {
+  id          String    @id @default(cuid())
+  childId     String
+  child       Child     @relation(fields: [childId], references: [id], onDelete: Cascade)
+  fileName    String
+  filePath    String
+  labJson     String
+  rawAiOutput String
+  reportDate  DateTime?
+  uploadedAt  DateTime  @default(now())
+
+  @@index([childId, uploadedAt])
+}
+
+model MealLog {
+  id            String   @id @default(cuid())
+  childId       String
+  child         Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  rawTranscript String
+  parsedJson    String
+  calories      Float
+  proteinG      Float
+  carbsG        Float
+  fatG          Float
+  satFatG       Float
+  fiberG        Float    @default(0)
+  sodiumMg      Float    @default(0)
+  vitaminAMcg   Float    @default(0)
+  vitaminCMg    Float    @default(0)
+  vitaminDMcg   Float    @default(0)
+  calciumMg     Float    @default(0)
+  ironMg        Float    @default(0)
+  confidence    Float    @default(0.7)
+  isJunk        Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  insertedAt    DateTime @default(now())
+
+  @@index([childId, createdAt])
+}
+
+model WearableDay {
+  id                String   @id @default(cuid())
+  childId           String
+  child             Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  date              DateTime
+  activeEnergyKcal  Float
+  steps             Int
+  exerciseMinutes   Int
+  restingEnergyKcal Float?
+  moveGoalKcal      Float    @default(400)
+  exerciseGoalMin   Int      @default(30)
+  standGoalHours    Int      @default(12)
+  standHours        Int      @default(8)
+  source            String   @default("mock_watch")
+
+  @@unique([childId, date])
+}
+
+model Report {
+  id                  String   @id @default(cuid())
+  childId             String
+  child               Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  period              String
+  start               DateTime
+  end                 DateTime
+  audience            String
+  summaryMarkdown     String
+  statsJson           String
+  clinicalBulletsJson String?
+  dataQualityNotes    String?
+  generatedAt         DateTime @default(now())
+
+  @@index([childId, start, end, audience])
+}

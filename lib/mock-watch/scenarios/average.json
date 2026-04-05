@@ -1,0 +1,8 @@
+{
+  "label": "Typical school week",
+  "activeEnergyKcal": { "min": 240, "max": 420 },
+  "steps": { "min": 6000, "max": 9500 },
+  "exerciseMinutes": { "min": 18, "max": 40 },
+  "restingEnergyKcal": { "min": 1060, "max": 1160 },
+  "standHours": { "min": 8, "max": 11 }
+}
